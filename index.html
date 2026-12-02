@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Seguimiento de Mantenimiento</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <main class="contenedor">
+        <h1>Sistema de Seguimiento de Mantenimiento</h1>
+
+        <section>
+            <h2>Nueva solicitud</h2>
+            <form id="formularioSolicitud">
+                <div>
+                    <label for="codigo">Código:</label>
+                    <input type="text" id="codigo" required>
+                </div>
+                <div>
+                    <label for="nombreEquipo">Nombre del equipo:</label>
+                    <input type="text" id="nombreEquipo" required>
+                </div>
+                <div>
+                    <label for="tipoEquipo">Tipo de equipo:</label>
+                    <select id="tipoEquipo" required>
+                        <option value="">Seleccione un equipo</option>
+                        <option value="E01">Computador de escritorio</option>
+                        <option value="E02">Portátil</option>
+                        <option value="E03">Impresora</option>
+                        <option value="E04">Equipo de red</option>
+                        <option value="E05">Servidor</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="horas">Horas estimadas:</label>
+                    <input type="number" id="horas" min="1" step="1" required>
+                </div>
+                <div>
+                    <label for="nivel">Nivel de impacto:</label>
+                    <select id="nivel" required>
+                        <option value="">Seleccione el impacto</option>
+                        <option value="1">1 - Muy bajo</option>
+                        <option value="2">2 - Bajo</option>
+                        <option value="3">3 - Medio</option>
+                        <option value="4">4 - Alto</option>
+                        <option value="5">5 - Muy alto</option>
+                    </select>
+                </div>
+                <button type="submit">Registrar solicitud</button>
+            </form>
+            <p id="mensaje"></p>
+        </section>
+
+        <section>
+            <h2>Consultar solicitudes</h2>
+            <div class="filtros">
+                <div>
+                    <label for="filtroPrioridad">Filtrar por prioridad:</label>
+                    <select id="filtroPrioridad">
+                        <option value="todas">Todas</option>
+                        <option value="Baja">Baja</option>
+                        <option value="Media">Media</option>
+                        <option value="Alta">Alta</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="buscarCodigo">Buscar por código:</label>
+                    <input type="text" id="buscarCodigo" placeholder="Ejemplo: M001">
+                </div>
+                <button type="button" id="btnBuscar">Buscar</button>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Equipo</th>
+                            <th>Tipo</th>
+                            <th>Horas</th>
+                            <th>Prioridad</th>
+                            <th>Costo final</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaSolicitudes"></tbody>
+                </table>
+            </div>
+            <p id="resultadoBusqueda"></p>
+        </section>
+
+        <section>
+            <h2>Equipos registrados</h2>
+            <div id="listaEquipos"></div>
+        </section>
+
+        <section>
+            <h2>Resumen general</h2>
+            <div class="indicadores">
+                <div class="indicador">
+                    <h3>Total de solicitudes</h3>
+                    <p id="totalSolicitudes">0</p>
+                </div>
+                <div class="indicador">
+                    <h3>Prioridades altas</h3>
+                    <p id="solicitudesAltas">0</p>
+                </div>
+                <div class="indicador">
+                    <h3>Total de horas</h3>
+                    <p id="totalHoras">0</p>
+                </div>
+                <div class="indicador">
+                    <h3>Costo total</h3>
+                    <p id="costoTotal">$0</p>
+                </div>
+            </div>
+            <button type="button" id="btnLimpiar" class="boton-rojo">Limpiar todos los registros</button>
+        </section>
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>

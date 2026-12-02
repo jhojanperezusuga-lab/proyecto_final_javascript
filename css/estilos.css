@@ -1,0 +1,175 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #333;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: #1e293b;
+}
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+h2 {
+    color: #1e40af;
+    margin-top: 0;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+.filtros {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.filtros div {
+    flex: 1;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #1e40af;
+    color: white;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.indicador {
+    padding: 15px;
+    text-align: center;
+    background-color: #eff6ff;
+    border-radius: 5px;
+}
+
+.indicador h3 {
+    font-size: 14px;
+}
+
+.indicador p {
+    color: #1d4ed8;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.boton-rojo {
+    background-color: #dc2626;
+}
+
+.boton-rojo:hover {
+    background-color: #b91c1c;
+}
+
+#mensaje, #resultadoBusqueda {
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    form, .indicadores {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filtros {
+        display: block;
+    }
+
+    .filtros div, .filtros button {
+        margin-bottom: 12px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 450px) {
+    body {
+        padding: 10px;
+    }
+
+    .contenedor {
+        width: 100%;
+    }
+
+    form, .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
